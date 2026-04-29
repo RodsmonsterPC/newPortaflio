@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rodolfo Pérez Cereedo | Command Center Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --bg-base: #0a0a0c;
+            --bg-card: #141417;
+            --bg-card-hover: #1c1c21;
+            --accent: #00f0ff;
+            --accent-soft: rgba(0, 240, 255, 0.1);
+            --text-main: #e2e2e6;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            font-size: 62.5%;scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }.dashboard-container {
+            max-width: 144rem;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+        header {
+            grid-column: span 12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px border var(--border);
+            border-radius: 1.2rem;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--accent);
+        }.hero-section {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .hero-main {
+            background: var(--bg-card);
+            padding: 6rem;
+            border-radius: 1.2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.4rem;
+            height: 100%;
+            background: var(--accent);
+        }
+        .hero-tag {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .hero-title {
+            font-size: 6.4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2.4rem;
+            letter-spacing: -0.2rem;
+        }
+        .hero-title span {
+            color: var(--accent);
+            display: block;
+        }
+        .hero-desc {
+            font-size: 2rem;
+            color: var(--text-dim);
+            max-width: 60rem;
+            margin-bottom: 4rem;
+        }
+        .hero-stats {
+            grid-column: span 1;
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.2rem;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .stat-value {
+            font-size: 4.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1.4rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }.about-grid {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 2rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.2rem;
+            padding: 4rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .card:hover {
+            border-color: var(--accent);
+        }
+        .card-profile {
+            grid-column: span 1;
+            grid-row: span 2;
+            padding: 0;
+            overflow: hidden;
+        }
+        .card-profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1);
+            transition: filter 0.5s;
+        }
+        .card-profile:hover img {
+            filter: grayscale(0);
+        }
+        .card-content {
+            grid-column: span 2;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+        }
+        .card-text {
+            color: var(--text-dim);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }.skills-container {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .skill-item {
+            background: rgba(255,255,255,0.03);
+            padding: 2rem;
+            border-radius: 0.8rem;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .skill-name {
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        .skill-percent {
+            font-family: var(--font-mono);
+            color: var(--accent);
+        }
+        .skill-bar-bg {
+            height: 0.4rem;
+            background: rgba(255,255,255,0.1);
+            width: 100%;
+            border-radius: 1rem;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 1rem;
+            box-shadow: 0 0 1rem var(--accent);
+        }.projects-header {
+            grid-column: span 12;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin: 4rem 0 2rem;
+        }
+        .project-grid {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .project-card {
+            position: relative;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            border: 1px solid var(--border);
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,12,0.95) 20%, transparent);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+        .project-tags {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            border: 1px solid var(--accent);
+            text-transform: uppercase;
+        }
+        .project-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }.contact-section {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .contact-info {
+            background: var(--bg-card);
+            border-radius: 1.2rem;
+            border: 1px solid var(--border);
+            padding: 4rem;
+        }
+        .contact-form {
+            background: var(--bg-card);
+            border-radius: 1.2rem;
+            border: 1px solid var(--border);
+            padding: 4rem;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        label {
+            display: block;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+        }
+        input, textarea {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--border);
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-base);
+            padding: 1.8rem 4rem;
+            border-radius: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.6rem;
+            transition: filter 0.3s;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+        footer {
+            grid-column: span 12;
+            text-align: center;
+            padding: 4rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 1.4rem;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        @media (max-width: 1024px) {
+            .hero-section, .about-grid, .contact-section {
+                grid-template-columns: 1fr;
+            }
+            .card-content, .skills-container {
+                grid-column: span 1;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-container {
+                display: block;
+            }
+            .hero-stats {
+                margin-top: 2rem;
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .stat-card {
+                flex: 1 1 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+<header>
+<div class="logo">
+<span class="material-symbols-outlined">terminal</span>
+                RODOLFO.DEV
+            </div>
+<nav class="nav-links">
+<a href="#sobre-mi">Sobre Mí</a>
+<a href="#habilidades">Habilidades</a>
+<a href="#proyectos">Proyectos</a>
+<a href="#contacto">Contacto</a>
+</nav>
+<button class="tag" style="padding: 1rem 2rem; cursor: pointer;">DESCARGAR CV</button>
+</header>
+<main class="hero-section">
+<div class="hero-main">
+<div class="hero-tag">
+<span class="material-symbols-outlined" style="font-size: 1.8rem;">fiber_manual_record</span>
+                    SISTEMA ACTIVO: DISPONIBLE PARA PROYECTOS
+                </div>
+<h1 class="hero-title">
+                    Bienvenido al Portfolio de <span>Rodolfo Pérez Cereedo</span>
+</h1>
+<p class="hero-desc">
+                    Desarrollador Web Experto con 12 años de experiencia creando infraestructuras digitales de alto rendimiento y experiencias de usuario inmersivas.
+                </p>
+<div style="display: flex; gap: 2rem;">
+<button class="btn-primary" onclick="location.href='#proyectos'" style="width: auto;">EJECUTAR PROYECTOS</button>
+<button class="tag" onclick="location.href='#contacto'" style="padding: 0 3rem; background: transparent; border-color: var(--border); color: var(--text-main);">CONTACTO</button>
+</div>
+</div>
+<aside class="hero-stats">
+<div class="stat-card">
+<div class="stat-value">12+</div>
+<div class="stat-label">Años de Experiencia</div>
+</div>
+<div class="stat-card">
+<div class="stat-value">50+</div>
+<div class="stat-label">Proyectos Desplegados</div>
+</div>
+</aside>
+</main>
+<section class="about-grid" id="sobre-mi">
+<div class="card card-profile">
+<img alt="Rodolfo Pérez Cereedo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCqiCBxz3iJAcVbrPmnCrENmXooMqVZrEU8Q4emwKLxa9re1OL3kA_jY6qIwxt5muYEjE_3jKAMrC9ltcuTw2Sxd6--2yi7N0GlD2p4OXM4Wx31u6i6JEC1_qiz9sr2TV97mYtzKfh2vvw-vsFn5Q99J5Gt1uKn9hrgPXjz94pw5UeTOkySJGCBTNoUKi7IrI39eQl0n-clvulaACdCf3iRpf3hEBQwZHNVBU-lM3asdmm_DfeocqgPX-PLPdtVP9yWg3tTNJ8x1Cc"/>
+</div>
+<div class="card card-content">
+<div class="section-header">
+<span class="material-symbols-outlined" style="color: var(--accent);">person</span>
+<h2 class="section-title">Perfil del Desarrollador</h2>
+</div>
+<p class="card-text">
+                    Desarrollador Web Senior especializado en arquitecturas robustas y escalables. Mi enfoque combina la precisión técnica con una visión centrada en el usuario, transformando ideas complejas en interfaces intuitivas.
+                </p>
+<p class="card-text" style="font-size: 1.6rem; opacity: 0.8;">
+                    A nivel personal, soy un apasionado de la optimización y el aprendizaje continuo. Fuera del código, disfruto explorando nuevas tecnologías de IA y contribuyendo a proyectos open-source que desafían el status quo digital.
+                </p>
+</div>
+<div class="card skills-container" id="habilidades">
+<div class="skill-item">
+<div class="skill-info">
+<span class="skill-name">React.js / Next.js</span>
+<span class="skill-percent">95%</span>
+</div>
+<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info">
+<span class="skill-name">Supabase / Backend</span>
+<span class="skill-percent">88%</span>
+</div>
+<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info">
+<span class="skill-name">HTML5 / CSS3 Nativo</span>
+<span class="skill-percent">98%</span>
+</div>
+<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 98%;"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info">
+<span class="skill-name">IA &amp; Automation</span>
+<span class="skill-percent">82%</span>
+</div>
+<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+</div>
+</div>
+</section>
+<div class="projects-header" id="proyectos">
+<div>
+<h3 class="hero-tag">LISTADO_PROYECTOS.v1</h3>
+<h2 class="section-title">Casos de Éxito</h2>
+</div>
+<a class="nav-links" href="#" style="color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 0.5rem;">VER TODO</a>
+</div>
+<section class="project-grid">
+<div class="project-card">
+<img alt="Fintech Platform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkICaqwoktBcnIuV2EsP4NupPfwFoZPaD08sVSfVbHvyS1gqK3K6TQqxiu33EUc84Ew1xVvYlSPGr7uisbs1AhqW3tMIN8O2UKCD44QEKxSTW6C_GTat27sVdKe1DGmHMPGx3MtIfX_k8m9V5VM2S0Cjk2ow8JtRFP0gFDnZqk2rW_rs7N5dOdxqGx8SdfgIXKgI8ANV9u3EZbbDgA5RM9ds75khXzmjXLmLNBZSsTMBKoYikmKGiic2gXKpBne1bvUAoHwxWbqboe"/>
+<div class="project-overlay">
+<div class="project-tags">
+<span class="tag">React</span>
+<span class="tag">Supabase</span>
+</div>
+<h3 class="project-title">Plataforma Fintech</h3>
+<p style="color: var(--text-dim); margin-bottom: 2rem;">Dashboard avanzado para gestión de activos digitales y análisis en tiempo real.</p>
+<a href="#" style="color: var(--accent); text-decoration: none; font-weight: 700;">EXPLORAR NÚCLEO →</a>
+</div>
+</div>
+<div class="project-card">
+<img alt="E-commerce Elite" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmZZDARKu1IBDblNxMMc0x681oqXsdDPvDDqLiNFFPJIL7YdRngrASg0oJEY5Y_pmUcGwb5BsL2FWUL7YFJI5MeFwgBXOzCYaZ4kUnAK6gykAZpBMoO2ykOcopwmxMCwhqAx46xkHeJpt2FULzyYUx67MSoXQVWOovjA_oI7saKqGLz_7qh9IcK5x_1BK-FgzloNZzCtZ3ahWA77jKLzjN_fP0LGJI9CGrw1PH5KaiqtqtU8zAZqNcqdUXop0qavMGRHrBqcXE-DYP"/>
+<div class="project-overlay">
+<div class="project-tags">
+<span class="tag">Next.js</span>
+<span class="tag">Node.js</span>
+</div>
+<h3 class="project-title">E-commerce Elite</h3>
+<p style="color: var(--text-dim); margin-bottom: 2rem;">Tienda online con sistema de pagos integrado y arquitectura headless CMS.</p>
+<a href="#" style="color: var(--accent); text-decoration: none; font-weight: 700;">EXPLORAR TIENDA →</a>
+</div>
+</div>
+</section>
+<section class="contact-section" id="contacto">
+<div class="contact-info">
+<h2 class="section-title" style="margin-bottom: 3rem;">Canal de Contacto</h2>
+<div style="display: grid; gap: 3rem;">
+<div>
+<label>E-mail</label>
+<p style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent);">hola@rodolfoperez.dev</p>
+</div>
+<div>
+<label>Ubicación</label>
+<p style="font-size: 1.8rem;">Madrid, España</p>
+</div>
+<div style="display: flex; gap: 2rem; margin-top: 2rem;">
+<span class="material-symbols-outlined">share</span>
+<span class="material-symbols-outlined">database</span>
+<span class="material-symbols-outlined">code_off</span>
+</div>
+</div>
+</div>
+<form class="contact-form">
+<div class="form-group">
+<label>Nombre Completo</label>
+<input placeholder="Ej: Juan Pérez" type="text"/>
+</div>
+<div class="form-group">
+<label>Correo Electrónico</label>
+<input placeholder="juan@ejemplo.com" type="email"/>
+</div>
+<div class="form-group">
+<label>Mensaje</label>
+<textarea placeholder="Describe tu proyecto o consulta..." rows="4"></textarea>
+</div>
+<button class="btn-primary" type="submit">ENVIAR TRANSMISIÓN</button>
+</form>
+</section>
+<footer>
+<p>© 2024 Rodolfo Pérez Cereedo. Todos los datos, proyectos y métricas mostrados son simulados para fines de portafolio.</p>
+<div style="margin-top: 2rem; display: flex; justify-content: center; gap: 3rem;">
+<a href="#" style="color: var(--text-dim); text-decoration: none;">GitHub</a>
+<a href="#" style="color: var(--text-dim); text-decoration: none;">LinkedIn</a>
+<a href="#" style="color: var(--text-dim); text-decoration: none;">Terminal</a>
+</div>
+</footer>
+</div>
+
+</body></html>
