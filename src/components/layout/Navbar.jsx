@@ -2,19 +2,22 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
+import { useLanguage } from '../../hooks/useLanguage'
+import LanguageSwitch from './LanguageSwitch'
 
 export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const { isAuth, checking, logout } = useAuth()
+  const { t, lang } = useLanguage()
   const isDashboard = location.pathname.startsWith('/dashboard')
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
-    { to: '/#sobre-mi', label: 'Sobre Mí' },
-    { to: '/#habilidades', label: 'Habilidades' },
-    { to: '/#proyectos', label: 'Proyectos' },
-    { to: '/#contacto', label: 'Contacto' },
+    { to: '/#sobre-mi',   label: t.nav.aboutMe  },
+    { to: '/#habilidades', label: t.nav.skills   },
+    { to: '/#proyectos',   label: t.nav.projects },
+    { to: '/#contacto',    label: t.nav.contact  },
   ]
 
   const handleLogout = () => {
@@ -27,6 +30,7 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
+      layout={false}
       className="sticky top-0 z-50 glass-card mx-4 mt-4 mb-6 px-6 py-4 flex items-center justify-between"
       style={{ backdropFilter: 'blur(20px)' }}
     >
@@ -46,7 +50,7 @@ export default function Navbar() {
           ))}
         {isDashboard && (
           <Link to="/" className="nav-link">
-            ← Portafolio
+            {t.nav.backToPortfolio}
           </Link>
         )}
       </nav>
@@ -57,34 +61,36 @@ export default function Navbar() {
           <>
             {!isDashboard && (
               <>
-                {/* Mostrar Dashboard solo si está autenticado */}
+                {/* Switch siempre antes de Dashboard o CV */}
+                <LanguageSwitch />
                 {isAuth && (
                   <Link
                     to="/dashboard"
                     className="nav-link border border-white/10 px-4 py-2 rounded-lg hover:border-accent hover:text-accent transition-all"
                   >
-                    Dashboard
+                    {t.nav.dashboard}
                   </Link>
                 )}
                 <a
-                  href="/cv.pdf"
-                  download
+                  href={lang === 'en' ? '/cv/Resume-Photo-2026.pdf' : '/cv/Resumen-Foto-2026.pdf'}
+                  download={lang === 'en' ? 'Resume-Photo-2026.pdf' : 'Resumen-Foto-2026.pdf'}
                   className="tag-badge cursor-pointer hover:bg-accent hover:text-bgBase transition-all px-4 py-2"
                 >
-                  DESCARGAR CV
+                  {t.nav.downloadCV}
                 </a>
               </>
             )}
-            {/* Logout si está autenticado */}
+
+            {/* Logout */}
             {isAuth && (
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-1.5 text-textDim hover:text-red-400 transition-colors text-xs font-semibold uppercase tracking-wider"
                 id="logout-btn"
-                title="Cerrar sesión"
+                title={t.nav.closeSession}
               >
                 <span className="material-symbols-outlined text-lg">logout</span>
-                Salir
+                {t.nav.logout}
               </button>
             )}
           </>
@@ -119,22 +125,27 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          {/* Dashboard solo si autenticado */}
           {isAuth && (
             <Link
               to="/dashboard"
               className="nav-link text-base"
               onClick={() => setMenuOpen(false)}
             >
-              Dashboard →
+              {t.nav.dashboard} →
             </Link>
           )}
+
+          {/* Language switch en mobile */}
+          <div className="pt-2 border-t border-white/10">
+            <LanguageSwitch />
+          </div>
+
           {isAuth && (
             <button
               onClick={() => { handleLogout(); setMenuOpen(false) }}
               className="text-red-400 text-sm font-semibold uppercase tracking-wider text-left"
             >
-              Cerrar sesión
+              {t.nav.closeSession}
             </button>
           )}
         </motion.div>
